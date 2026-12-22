@@ -4,3 +4,9 @@ GET http://localhost:8080/home
 ### GET request to example server, without /home
 GET http://localhost:8080/
 ###
+### GET request to example server, with /home
+https://localhost/home
+###
+### GET request to example server, without /home
+GET https://localhost:8080/
+###
