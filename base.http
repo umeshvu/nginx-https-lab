@@ -1,0 +1,6 @@
+### GET request to example server, with /home
+GET http://localhost:8080/home
+###
+### GET request to example server, without /home
+GET http://localhost:8080/
+###
