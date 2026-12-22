@@ -1,22 +1,32 @@
 const http = require('http');
 
-const server = http.createServer((req, res) => {
-    console.log(`${req.method} ${req.url}`);
+function logger(req, res, next) {
+    console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);
+    next();
+}
 
-    if (req.url === '/home' && req.method === 'GET') {
-        res.writeHead(200, {
+const server = http.createServer((req, res) => {
+
+    // Middleware
+    logger(req, res, () => {
+
+        // Route handling
+        if (req.url === '/home' && req.method === 'GET') {
+            res.writeHead(200, {
+                'Content-Type': 'text/plain'
+            });
+
+            res.end('Hello World\n');
+            return;
+        }
+
+        res.writeHead(404, {
             'Content-Type': 'text/plain'
         });
 
-        res.end('Hello World\n');
-        return;
-    }
-
-    res.writeHead(404, {
-        'Content-Type': 'text/plain'
+        res.end('Not Found\n');
     });
 
-    res.end('Not Found\n');
 });
 
 server.listen(8080, '0.0.0.0', () => {
